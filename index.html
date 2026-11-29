@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="style.css?v=20261102-r151">
   <link rel="stylesheet" href="start.css">
   <link rel="stylesheet" href="portfolio-pages.css?v=20261102-r152">
-  <script src="projects.js?v=20261102-r151" defer></script>
-  <script src="layout-core.js?v=20261101-r149" defer></script>
-  <script src="app.js?v=20261102-r152" defer></script>
+  <script src="projects.js?v=20261129-project-art-sync" defer></script>
+  <script src="layout-core.js?v=20261129-project-art-sync" defer></script>
+  <script src="app.js?v=20261129-project-art-sync" defer></script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="6491b98f-eac5-47f5-8e5c-f50f919a721c"></script>
   <style>
 /* Journey: scoped timeline below the project selection. */
@@ -93,6 +93,63 @@
 @media(max-width:420px){.tool-icons{grid-template-columns:repeat(3,minmax(0,1fr))}.tool-icon{aspect-ratio:auto;min-height:58px}}
 @media(prefers-reduced-motion:reduce){.tool-icon{transition:none}.tool-icon:hover,.tool-icon:focus-visible{transform:none}}
 </style>
+  <style>
+.portfolio-view-tabs {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-inline: clamp(0px, 6.6vw, 84px);
+  border-bottom: 1px solid var(--line);
+}
+.portfolio-view-tabs button {
+  min-width: clamp(104px, 15vw, 176px);
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: 10px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px 6px 0 0;
+  background: #10121a;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.portfolio-view-tabs button:hover { color: var(--paper); border-color: #dfc59a80; }
+.portfolio-view-tabs button[aria-selected="true"] {
+  background: #1a1a23;
+  border-color: var(--gold);
+  border-bottom-color: #1a1a23;
+  color: var(--gold);
+}
+#art-view[hidden], #project-view[hidden] { display: none; }
+.portfolio-art-view { padding: 28px 0 25px; }
+.portfolio-art-heading { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: flex-end; justify-content: space-between; margin: 0 0 20px; }
+.portfolio-art-heading h2 { font-size: clamp(22px, 2.5vw, 32px); margin: 7px 0 0; letter-spacing: -.04em; }
+.portfolio-art-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.portfolio-art-heading .portfolio-art-note { margin-top: 8px; }
+.portfolio-art-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.portfolio-art-item { display: grid; gap: 0; min-width: 0; padding: 0; background: transparent; border: 1px solid var(--line); text-align: left; }
+.portfolio-art-item:hover { border-color: var(--gold); }
+.portfolio-art-item img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; mask: var(--art-mask, none) center / contain no-repeat; }
+.portfolio-art-item > span { display: flex; background: #181921; justify-content: space-between; padding: 11px 14px; font-size: 13px; }
+.portfolio-art-item > span span { color: var(--gold); }
+#portfolio-art-dialog { box-sizing: border-box; width: min(980px, calc(100% - 32px)); max-height: 92dvh; padding: 16px; margin: auto; border: 1px solid var(--gold); background: var(--bg); color: var(--paper); }
+#portfolio-art-dialog::backdrop { background: #080910d9; }
+#portfolio-art-dialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+#portfolio-art-dialog h2 { margin: 0; font-size: 18px; }
+#portfolio-art-dialog button { border: 1px solid var(--line); background: transparent; width: 44px; height: 44px; }
+#portfolio-art-dialog img { display: block; width: 100%; max-height: 73dvh; object-fit: contain; mask: var(--art-mask, none) center / contain no-repeat; }
+#portfolio-art-dialog.art-dialog-tall { padding: 0; }
+#portfolio-art-dialog.art-dialog-tall header { position: sticky; top: 0; margin: 0; padding: 8px 16px; background: var(--bg); }
+#portfolio-art-dialog.art-dialog-tall img { max-height: none; height: auto; }
+@media (min-width: 641px) and (max-width: 900px) {
+  .portfolio-art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .portfolio-view-tabs { padding-inline: 0; }
+  .portfolio-art-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+  </style>
 </head>
 <body class="at-title">
   <dialog class="title-screen" id="title-screen" open data-phase="ready" aria-label="김단아 포트폴리오 시작 화면" aria-describedby="auto-start-note">
@@ -125,13 +182,18 @@
     <main id="portfolio-main">
       <section class="designer-intro" aria-labelledby="designer-intro-title">
         <div class="intro-heading"><span class="eyebrow">ABOUT ME</span><h1 id="designer-intro-title" tabindex="-1">이야기를 만들어나가는<br><strong>김단아</strong>입니다.</h1></div>
-        <div class="intro-copy"><p class="intro-lead">다시 대화하고 싶은 캐릭터를 기획합니다.</p><p>캐릭터를 깊이 즐기고 직접 창작하며 쌓은 이해를 성격·말투·관계 설정에 담습니다.<br>설정의 매력이 대화에서도 이어지도록 캐릭터다운 반응과 관계 변화의 흐름을 기획합니다.<br>디자인 전공과 제작 경험으로 표현을 판단하고, 기획 의도를 명확히 전달합니다.<br>리프·연우 프로젝트에서 캐릭터와 직접 대화해 볼 수 있습니다.</p></div>
+        <div class="intro-copy"><p class="intro-lead">다시 대화하고 싶은 캐릭터를 기획합니다.</p><p>캐릭터를 깊이 즐기고 직접 창작하며 쌓은 이해를 성격·말투·관계 설정에 담습니다.<br>설정의 매력이 대화에서도 이어지도록 캐릭터다운 반응과 관계 변화의 흐름을 기획합니다.<br>디자인 전공과 제작 경험으로 표현을 판단하고, 기획 의도를 명확히 전달합니다.<br>연우 프로젝트에서 캐릭터와 직접 대화해 볼 수 있습니다.</p></div>
         <div class="intro-specialties intro-capabilities" aria-label="캐릭터·이야기 기획 역량">
           <div class="intro-skill"><strong id="intro-character-title">캐릭터 매력 설계</strong><span id="intro-character-copy">성격·말투·관계를 연결해 대화하고 싶은 캐릭터 설정</span></div>
           <div class="intro-skill"><strong id="intro-visual-title">대화·관계 설계</strong><span id="intro-visual-copy">캐릭터다운 반응과 관계 변화가 이어지는 대화 흐름</span></div>
           <div class="intro-skill"><strong id="intro-production-title">표현 판단과 소통</strong><span id="intro-production-copy">디자인 경험으로 표현을 판단하고 기획 의도를 명확히 전달</span></div>
         </div>
       </section>
+      <div class="portfolio-view-tabs" role="tablist" aria-label="포트폴리오 작업">
+        <button type="button" role="tab" id="project-view-tab" aria-controls="project-view" aria-selected="true">프로젝트</button>
+        <button type="button" role="tab" id="art-view-tab" aria-controls="art-view" aria-selected="false" tabindex="-1">아트</button>
+      </div>
+      <div id="project-view" role="tabpanel" aria-labelledby="project-view-tab">
       <section class="selection-screen" aria-labelledby="archive-heading">
       <aside class="archive" aria-labelledby="archive-heading">
         <div class="archive-heading"><div><span class="eyebrow">PROJECT ARCHIVE</span><h2 id="archive-heading">프로젝트 선택</h2></div><span class="archive-count">06</span></div>
@@ -145,6 +207,118 @@
       </section>
       </section>
 
+      </div>
+      <section class="portfolio-art-view" id="art-view" role="tabpanel" aria-labelledby="art-view-tab" hidden>
+        <header class="portfolio-art-heading">
+          <div><span class="eyebrow">ART GALLERY</span><h2>아트 갤러리</h2><p class="portfolio-art-note">아트 갤러리에 수록된 작품은 AI를 사용하지 않고 제작했습니다.</p></div>
+        </header>
+        <div class="portfolio-art-grid">
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/03.webp?v=gallery-106">
+            <img src="assets/art-gallery/03-thumb.webp?v=gallery-106" alt="" loading="lazy" decoding="async">
+            <span>일러스트 01 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/05.webp?v=textless-20261127">
+            <img src="assets/art-gallery/05-thumb.webp?v=textless-20261127" alt="" loading="lazy" decoding="async">
+            <span>일러스트 02 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/11.webp?v=gallery-106">
+            <img src="assets/art-gallery/11-thumb.webp?v=gallery-106" alt="" loading="lazy" decoding="async">
+            <span>일러스트 03 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/06.webp?v=gallery-106">
+            <img src="assets/art-gallery/06-thumb.webp?v=gallery-106" alt="" loading="lazy" decoding="async">
+            <span>일러스트 04 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/29.webp">
+            <img src="assets/art-gallery/29-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 11 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/28.webp" style="--art-mask: url(assets/art-gallery/28-mask.png)">
+            <img src="assets/art-gallery/28-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 14 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/49.webp">
+            <img src="assets/art-gallery/49-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 05 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/68.webp">
+            <img src="assets/art-gallery/68-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 07 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/87.webp" style="--art-mask: url(assets/art-gallery/87-mask.png)">
+            <img src="assets/art-gallery/87-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 33 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/23.webp?v=gallery-106">
+            <img src="assets/art-gallery/23-thumb.webp?v=gallery-106" alt="" loading="lazy" decoding="async">
+            <span>일러스트 13 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/09.webp">
+            <img src="assets/art-gallery/09-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 10 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/25.webp" style="--art-mask: url(assets/art-gallery/25-mask.png)">
+            <img src="assets/art-gallery/25-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 15 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/46.webp">
+            <img src="assets/art-gallery/46-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 17 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/47.webp" style="--art-mask: url(assets/art-gallery/47-mask.png)">
+            <img src="assets/art-gallery/47-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 18 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/21.webp">
+            <img src="assets/art-gallery/21-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 21 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/55-textless.svg">
+            <img src="assets/art-gallery/55-thumb-textless.svg" alt="" loading="lazy" decoding="async">
+            <span>일러스트 06 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/satisfied-duck.webp">
+            <img src="assets/art-gallery/satisfied-duck-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 08 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/36.webp" style="--art-mask: url(assets/art-gallery/36-mask.png?v=textless)">
+            <img src="assets/art-gallery/36-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 22 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/37.webp" style="--art-mask: url(assets/art-gallery/37-mask.png?v=textless)">
+            <img src="assets/art-gallery/37-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 23 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/38.webp" style="--art-mask: url(assets/art-gallery/38-mask.png?v=textless)">
+            <img src="assets/art-gallery/38-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 24 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/64.webp">
+            <img src="assets/art-gallery/64-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 27 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/83.webp" style="--art-mask: url(assets/art-gallery/83-mask.png)">
+            <img src="assets/art-gallery/83-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 30 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/92.webp">
+            <img src="assets/art-gallery/92-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 31 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/60.webp">
+            <img src="assets/art-gallery/60-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 32 <span aria-hidden="true">↗</span></span>
+          </button>
+          <button type="button" class="portfolio-art-item" aria-haspopup="dialog" data-full="assets/art-gallery/18.webp">
+            <img src="assets/art-gallery/18-thumb.webp" alt="" loading="lazy" decoding="async">
+            <span>일러스트 34 <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+      </section>
+      <dialog id="portfolio-art-dialog" aria-labelledby="portfolio-art-title">
+        <header><h2 id="portfolio-art-title"></h2><button type="button" aria-label="그림 닫기">✕</button></header>
+        <img alt="">
+      </dialog>
       <section class="journey" id="journey" aria-labelledby="journey-title">
         <header class="journey-heading">
           <div><span class="eyebrow">EXPERIENCE</span><h2 id="journey-title">학력 및 주요 경험</h2></div>
@@ -189,7 +363,7 @@
     <footer class="site-footer"><span>© 2026 KIM DANA</span></footer>
   </div>
   <dialog id="detail-dialog" class="gallery-dialog" aria-labelledby="dialog-title"><header class="gallery-header"><div><span class="eyebrow">PORTFOLIO PAGES</span><h2 id="dialog-title"></h2><p id="gallery-summary"></p></div><div class="gallery-tools"><button class="dialog-close" id="close-detail" aria-label="포트폴리오 이미지 닫기">✕</button></div></header><div id="detail-content" class="gallery-pages"></div></dialog>
-  <dialog id="profile-dialog" aria-labelledby="profile-title"><button class="dialog-close" id="close-profile" aria-label="기획자 소개 닫기">✕</button><span class="eyebrow">ABOUT ME</span><h2 id="profile-title">김단아<span>이야기를 만들어나가는 기획자 포트폴리오</span></h2><p class="profile-lead">다시 대화하고 싶은 캐릭터를 기획합니다.</p><p>캐릭터를 깊이 즐기고 직접 창작해 온 경험을 바탕으로, 어떤 성격과 말투, 관계가 애착을 만드는지 고민합니다. 이 매력이 대화 속 반응과 관계 변화로 이어지도록 기획합니다.</p><p>디자인 전공과 드로잉·AI 이미지 제작·포토샵 리터칭 경험은 캐릭터의 매력을 살릴 표현을 판단하는 기반입니다. 직접 제작해 본 이해를 바탕으로 기획 의도와 표현 기준을 협업 상대에게 명확히 전달합니다.</p><p>리프와 연우 프로젝트에서 캐릭터 설정과 말투·관계 기획을 정리하고, 직접 대화할 수 있는 캐릭터로 연결했습니다.</p><dl class="profile-capabilities"><div><dt>캐릭터 매력 설계</dt><dd>성격·말투·관계를 연결해 대화하고 싶은 캐릭터 설정</dd></div><div><dt>대화·관계 설계</dt><dd>캐릭터다운 반응과 관계 변화가 이어지는 대화 흐름</dd></div><div><dt>표현 판단과 소통</dt><dd>디자인 경험으로 표현을 판단하고 기획 의도를 명확히 전달</dd></div></dl><div class="profile-fields"><span>CHARACTER</span><span>DIALOGUE</span><span>COMMUNICATION</span></div></dialog>
+  <dialog id="profile-dialog" aria-labelledby="profile-title"><button class="dialog-close" id="close-profile" aria-label="기획자 소개 닫기">✕</button><span class="eyebrow">ABOUT ME</span><h2 id="profile-title">김단아<span>이야기를 만들어나가는 기획자 포트폴리오</span></h2><p class="profile-lead">다시 대화하고 싶은 캐릭터를 기획합니다.</p><p>캐릭터를 깊이 즐기고 직접 창작해 온 경험을 바탕으로, 어떤 성격과 말투, 관계가 애착을 만드는지 고민합니다. 이 매력이 대화 속 반응과 관계 변화로 이어지도록 기획합니다.</p><p>디자인 전공과 드로잉·AI 이미지 제작·포토샵 리터칭 경험은 캐릭터의 매력을 살릴 표현을 판단하는 기반입니다. 직접 제작해 본 이해를 바탕으로 기획 의도와 표현 기준을 협업 상대에게 명확히 전달합니다.</p><p>연우 프로젝트에서 캐릭터 설정과 말투·관계 기획을 정리하고, 직접 대화할 수 있는 캐릭터로 연결했습니다.</p><dl class="profile-capabilities"><div><dt>캐릭터 매력 설계</dt><dd>성격·말투·관계를 연결해 대화하고 싶은 캐릭터 설정</dd></div><div><dt>대화·관계 설계</dt><dd>캐릭터다운 반응과 관계 변화가 이어지는 대화 흐름</dd></div><div><dt>표현 판단과 소통</dt><dd>디자인 경험으로 표현을 판단하고 기획 의도를 명확히 전달</dd></div></dl><div class="profile-fields"><span>CHARACTER</span><span>DIALOGUE</span><span>COMMUNICATION</span></div></dialog>
   <noscript><p class="noscript">프로젝트 선택 기능은 자바스크립트가 필요합니다.</p></noscript>
 
 
