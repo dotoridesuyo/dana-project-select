@@ -1,6 +1,48 @@
 // Project selection character foreground; existing gallery and links preserved.
 const projects = [
   {
+    "id": "rain",
+    "title": "비의 정령\n연우",
+    "shortTitle": "비의 정령 연우",
+    "english": "YEONWOO, SPIRIT OF RAIN",
+    "type": "CHARACTER & RELATIONSHIP",
+    "source": "개인 프로젝트 · 제타 AI 캐릭터 챗봇 · 3일",
+    "subtitle": "단기간 제작 목표 AI 캐릭터 챗봇 제작",
+    "image": "portfolio-20261027/rain.webp",
+    "background": "portfolio-20261027/rain.webp",
+    "character": "portfolio-20261027/rain.webp",
+    "caption": "소원을 들어주지만, 사랑에는 서툰 정령.",
+    "roman": "I",
+    "hook": "사람의 소원은 알지만,\n사랑받는 법은 모르는 비의 정령.",
+    "description": "강한 인외의 다정함과 서툰 구애를 결합한 동양 판타지 로맨스 캐릭터입니다. 관계 서사를 6단계로 구성하고, 설정 문서를 응답 프롬프트와 대화 테스트로 연결했습니다.",
+    "scope": "캐릭터 · 관계 서사 · 프롬프트 · 대화 테스트",
+    "structure": "낯선 만남 → 동행·구애 → 불안 → 솔직한 선택",
+    "tags": [
+      "인외 로맨스",
+      "관계 서사 6단계",
+      "캐릭터 일관성"
+    ],
+    "pages": [
+      {
+        "number": 21,
+        "image": "assets/portfolio-20261027/page-21.webp",
+        "title": "연우 프로젝트 개요"
+      },
+      {
+        "number": 22,
+        "image": "assets/portfolio-20261027/page-22.webp",
+        "title": "캐릭터·관계·대화 설계"
+      }
+    ],
+    "links": [
+      {
+        "label": "캐릭터와 대화하기",
+        "url": "https://zeta-ai.io/ko/plots/51b9a94f-d1e0-444e-be44-7f45b051d368/profile?share_id=wu4deto2"
+      }
+    ],
+    "characterClass": "portrait"
+  },
+  {
     "id": "leaf",
     "title": "신록의 섬",
     "shortTitle": "신록의 섬",
@@ -12,7 +54,7 @@ const projects = [
     "background": "portfolio-20261027/leaf.webp",
     "character": "portfolio-20261027/leaf.webp",
     "caption": "리프와 심은 첫 씨앗에서 섬의 회복이 시작됩니다.",
-    "roman": "I",
+    "roman": "II",
     "hook": "오염된 자연을 정화하고, 식물과 동물 친구를 모으며 나만의 정원을 가꾸는 힐링 가드닝 시뮬레이션.",
     "description": "기획자와 개발자 2인으로 구성된 팀에서 AI를 활용해 Unity 기반 게임을 개발하고, 웹에서도 직접 체험할 수 있도록 제작했습니다. 또한 AI를 활용한 협업 워크플로우를 구축해 기획부터 개발, 검토 및 피드백 반영까지의 작업 과정을 체계화했습니다.",
     "scope": "게임 전반적 기획 및 UI",
@@ -55,7 +97,7 @@ const projects = [
     "background": "portfolio-20261027/heukryeon.webp",
     "character": "portfolio-20261027/heukryeon.webp",
     "caption": "익숙한 외형 위에, 대화와 성장의 매력을.",
-    "roman": "II",
+    "roman": "III",
     "hook": "능청스러운 농담 뒤에,\n알아갈수록 응원하게 되는 동료.",
     "description": "원작 흑련의 쿵푸 소녀 이미지를 계승하고, 능청스러운 대화와 성장 서사로 매력을 확장했습니다. 무술 가문과의 갈등·수련 경험을 본편 합류와 동료 관계에 연결했습니다.",
     "scope": "타깃 · 리뉴얼 방향 · 설정 · 서사 · 대사",
@@ -111,7 +153,7 @@ const projects = [
     "background": "portfolio-20261027/misttrain.webp",
     "character": null,
     "caption": "남겨진 기억에서, 살아온 시간의 의미를 찾다.",
-    "roman": "III",
+    "roman": "IV",
     "hook": "남겨진 기억을 따라,\n각자의 삶과 마지막 이별을 마주하다.",
     "description": "사후세계의 열차에서 승객들의 기억과 미련을 알아가는 내러티브 게임입니다. 세계관·시나리오·상호작용을 설계하고, AI를 활용해 도윤 에피소드의 웹 프로토타입을 제작했습니다.",
     "scope": "세계관 · 시나리오 · 상호작용 · 웹 구현",
@@ -167,7 +209,7 @@ const projects = [
     "character": "portfolio-20261027/dj-ghost.webp",
     "characterClass": "halloween",
     "caption": "외면받던 유령에서, 축제의 동료로.",
-    "roman": "IV",
+    "roman": "V",
     "hook": "외면받던 유령들이\n축제를 함께 만드는 동료가 되기까지.",
     "description": "사라진 호박과 사탕을 추적하며 유령들의 사정을 알아가고, 함께 축제를 완성하는 시즌 이벤트입니다. 스토리 퀘스트에 반복 던전과 한정 보상을 연결하고, 퀘스트 ID·선행 단계·완료 조건·일일 초기화·보상 그룹을 설계해 데이터 테이블로 작성했습니다.",
     "scope": "퀘스트 · NPC 대사 · 컷신 · 반복 콘텐츠 · 퀘스트 데이터 테이블",
@@ -219,7 +261,7 @@ const projects = [
     "background": "portfolio-20261027/food.webp",
     "character": "foreground-20261102/food-title.png",
     "caption": "순천만의 생태를, 친숙한 놀이로.",
-    "roman": "V",
+    "roman": "VI",
     "hook": "순천만의 가치를,\n직접 모으고 즐기는 플레이로.",
     "description": "노랑부리저어새 ‘노부리’가 갯벌 생물을 모으는 인형뽑기 게임입니다. 게임 콘셉트·캐릭터·랭크 콘텐츠와 AI 에셋 제작에 참여했으며, 순천 AI 게임잼에서 특별상을 수상했습니다.",
     "scope": "콘셉트 · 캐릭터 · 랭크 콘텐츠 · AI 아트",
@@ -248,47 +290,5 @@ const projects = [
       }
     ],
     "characterClass": "companion"
-  },
-  {
-    "id": "rain",
-    "title": "비의 정령\n연우",
-    "shortTitle": "비의 정령 연우",
-    "english": "YEONWOO, SPIRIT OF RAIN",
-    "type": "CHARACTER & RELATIONSHIP",
-    "source": "개인 프로젝트 · 제타 AI 캐릭터 챗봇 · 3일",
-    "subtitle": "단기간 제작 목표 AI 캐릭터 챗봇 제작",
-    "image": "portfolio-20261027/rain.webp",
-    "background": "portfolio-20261027/rain.webp",
-    "character": "portfolio-20261027/rain.webp",
-    "caption": "소원을 들어주지만, 사랑에는 서툰 정령.",
-    "roman": "VI",
-    "hook": "사람의 소원은 알지만,\n사랑받는 법은 모르는 비의 정령.",
-    "description": "강한 인외의 다정함과 서툰 구애를 결합한 동양 판타지 로맨스 캐릭터입니다. 관계 서사를 6단계로 구성하고, 설정 문서를 응답 프롬프트와 대화 테스트로 연결했습니다.",
-    "scope": "캐릭터 · 관계 서사 · 프롬프트 · 대화 테스트",
-    "structure": "낯선 만남 → 동행·구애 → 불안 → 솔직한 선택",
-    "tags": [
-      "인외 로맨스",
-      "관계 서사 6단계",
-      "캐릭터 일관성"
-    ],
-    "pages": [
-      {
-        "number": 21,
-        "image": "assets/portfolio-20261027/page-21.webp",
-        "title": "연우 프로젝트 개요"
-      },
-      {
-        "number": 22,
-        "image": "assets/portfolio-20261027/page-22.webp",
-        "title": "캐릭터·관계·대화 설계"
-      }
-    ],
-    "links": [
-      {
-        "label": "캐릭터와 대화하기",
-        "url": "https://zeta-ai.io/ko/plots/51b9a94f-d1e0-444e-be44-7f45b051d368/profile?share_id=wu4deto2"
-      }
-    ],
-    "characterClass": "portrait"
   }
 ];
